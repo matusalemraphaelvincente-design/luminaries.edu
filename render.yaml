@@ -1,0 +1,18 @@
+# Render blueprint for THE LUMINARIES.
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: luminaries
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_USERNAME
+        value: luminaries-admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
